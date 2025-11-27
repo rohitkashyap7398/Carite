@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cartie — Dark Portfolio</title>
+  <style>
+    :root {
+      --bg: #0E0F10;
+      --panel: #161718;
+      --muted: #9b9b9b;
+      --text: #E9E9EA;
+      --accent: #FF4D4F;
+      --accent-2: #FF7A4D;
+      --glass: rgba(255,255,255,0.03);
+      --radius: 18px;
+      --max: 1200px;
+      --gap: 28px;
+    }
+
+    * {box-sizing: border-box; margin: 0; padding: 0;}
+    body {
+      font-family: "Inter", sans-serif;
+      background: linear-gradient(180deg, #0b0b0c, #111213);
+      color: var(--text);
+      display: flex; justify-content: center;
+      padding: 36px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max);
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: var(--gap);
+    }
+
+    .main {
+      padding: 34px;
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    }
+
+    .side {
+      padding: 28px;
+      background: rgba(255,255,255,0.02);
+      border-radius: var(--radius);
+      position: sticky;
+      top: 36px;
+      height: fit-content;
+    }
+
+    /* NAV */
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 30px;
+    }
+    .logo {font-weight: 700; display: flex; align-items: center; gap: 10px;}
+    .logo .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .btn {
+      border: 1px solid rgba(255,255,255,0.2);
+      background: transparent;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn:hover {background: var(--accent); color: #fff;}
+
+    /* HERO */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .large-name {
+      font-size: 90px;
+      font-weight: 800;
+      letter-spacing: -3px;
+      background: linear-gradient(90deg, #fff, #ccc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      color: var(--muted);
+      max-width: 520px;
+      margin: 12px 0 20px;
+      font-size: 16px;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(255,77,79,0.3);
+    }
+
+    .hero-img {
+      width: 260px;
+      height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.6);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .hero-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .hero-img:hover img {transform: scale(1.1);}
+    .hero-img:hover {box-shadow: 0 18px 50px rgba(255,77,79,0.2);}
+
+    /* IMAGE BLOCKS */
+    .blocks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin: 30px 0;
+    }
+    .block {
+      height: 150px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .block img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .block:hover img {transform: scale(1.1);}
+    .block:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 26px rgba(255,77,79,0.25);
+    }
+
+    /* SERVICES */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .service {
+      background: var(--panel);
+      padding: 18px;
+      border-radius: 12px;
+      color: var(--muted);
+      transition: 0.4s ease;
+    }
+    .service h4 {color: var(--text); margin-bottom: 8px;}
+    .service:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 22px rgba(255,77,79,0.2);
+    }
+
+    /* NEW PORTFOLIO CARDS SECTION */
+    .portfolio {
+      margin: 50px 0;
+    }
+    .portfolio h2 {
+      font-size: 32px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.03);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+    .card img {
+      width: 100%; height: 200px; object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .card-content {
+      padding: 18px;
+    }
+    .card h3 {color: var(--text); margin-bottom: 6px;}
+    .card p {color: var(--muted); font-size: 14px;}
+    .card:hover img {transform: scale(1.08);}
+    .card:hover {transform: translateY(-6px); box-shadow: 0 12px 28px rgba(255,77,79,0.25);}
+
+    /* SIDE STATS */
+    .stat {display: flex; justify-content: space-between; margin-bottom: 16px;}
+    .num {font-size: 28px; font-weight: 800; color: var(--accent);}
+    .small {color: var(--muted); font-size: 13px;}
+
+    .pricing {display: grid; gap: 12px; margin-top: 14px;}
+    .price-card {
+      background: rgba(255,255,255,0.04);
+      padding: 14px;
+      border-radius: 10px;
+      transition: 0.4s ease;
+    }
+    .price-card.highlight {
+      background: linear-gradient(90deg,rgba(255,77,79,0.15),rgba(255,122,77,0.08));
+    }
+    .price-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(255,77,79,0.25);
+    }
+    .price {display: flex; justify-content: space-between; align-items: center;}
+    .price h3 {margin: 0; font-size: 20px;}
+    .amount {color: var(--accent); font-weight: 800;}
+
+    .testi {
+      margin-top: 16px;
+      padding: 12px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 10px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .footer-band {
+      margin-top: 32px;
+      padding: 18px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.02);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      color: var(--muted);
+    }
+
+    @media(max-width:980px){
+      .wrap{grid-template-columns:1fr;}
+      .large-name{font-size:64px;}
+      .blocks{grid-template-columns:repeat(2,1fr);}
+      .services{grid-template-columns:1fr;}
+    }
+    @media(max-width:520px){
+      .large-name{font-size:48px;}
+      .blocks{grid-template-columns:1fr;}
+    }
+
+    .fade-up{transform:translateY(10px);opacity:0;transition:all 0.7s ease;}
+    .fade-up.in{transform:none;opacity:1;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="main">
+      <header class="nav">
+        <div class="logo"><span class="dot"></span>Cartie</div>
+        <button class="btn" id="menuBtn">Menu</button>
+      </header>
+
+      <section class="hero">
+        <div class="hero-left">
+          <h1 class="large-name">Dominic</h1>
+          <p class="subtitle">Crafting meaningful brands & intuitive digital experiences that stand out. I design UI/UX and visual identity for ambitious companies.</p>
+          <a href="#contact" class="cta">Let's Create →</a>
+        </div>
+        <div class="hero-img">
+          <img src="https://i.pinimg.com/1200x/4b/a2/c3/4ba2c386c93850c29177a0e32915e01f.jpg" alt="Profile">
+        </div>
+      </section>
+
+      <section class="blocks fade-up">
+        <div class="block"><img src="https://i.pinimg.com/736x/3e/55/98/3e5598901c51a66967ed5ab8ab5591e5.jpg" alt="Design"></div>
+        <div class="block"><img src="https://i.pinimg.com/736x/00/15/cd/0015cd540568753a7c87b75147c4ae3a.jpg" alt="Branding"></div>
+        <div class="block"><img src="https://i.pinimg.com/736x/ea/9c/8e/ea9c8e7477082437b8a43783dd025b2c.jpg" alt="UX"></div>
+      </section>
+
+      <section class="services fade-up">
+        <div class="service">
+          <h4>01 — Brand Identity & Strategy</h4>
+          <p>Meaningful brand systems that scale across products and campaigns.</p>
+        </div>
+        <div class="service">
+          <h4>02 — UI/UX Design</h4>
+          <p>Pixel-perfect interfaces and usable interaction design for web and mobile.</p>
+        </div>
+        <div class="service">
+          <h4>03 — Product Design</h4>
+          <p>From prototype to launch — pragmatic design & collaboration with dev teams.</p>
+        </div>
+      </section>
+
+      <!-- NEW PORTFOLIO CARDS -->
+      <section class="portfolio fade-up">
+        <h2>Recent Works</h2>
+        <div class="cards">
+          <div class="card">
+            <img src="https://i.pinimg.com/736x/4c/2b/92/4c2b92eeea2f97c86703a450fad0029b.jpg" alt="Project 1">
+            <div class="card-content">
+              <h3>Luxury Brand Redesign</h3>
+              <p>Full rebrand and UI kit for premium fashion label.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://i.pinimg.com/736x/77/cb/af/77cbafa10df3114427a8f9e81aa7d8b1.jpg" alt="Project 2">
+            <div class="card-content">
+              <h3>App UX Optimization</h3>
+              <p>Mobile app redesign boosting conversions by 40%.</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="https://i.pinimg.com/736x/c2/0c/07/c20c0766b18957b14fa58c5f0b877225.jpg" alt="Project 3">
+            <div class="card-content">
+              <h3>E-commerce Identity</h3>
+              <p>Bold and modern brand style for online store.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-band fade-up">
+        <div>
+          <strong style="color:#fff;">Let's make something exceptional</strong><br>
+          <small class="small">Available for freelance or full-time roles</small>
+        </div>
+        <a href="#contact" class="cta">Get in touch</a>
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="small">Design That Delivers Real Results</div>
+      <div class="stat">
+        <div><div class="num">20+</div><div class="small">Years exp</div></div>
+        <div><div class="num">500+</div><div class="small">Projects</div></div>
+      </div>
+
+      <div class="small">Trusted by Clients</div>
+      <div class="testi">"Outstanding creative — our revenue increased after redesign." — Client A</div>
+
+      <div class="small" style="margin-top:16px;">Choose your Plan</div>
+      <div class="pricing">
+        <div class="price-card">
+          <div class="price"><h3>Basic</h3><div class="amount">$2990</div></div>
+          <p class="small">Start your journey — basic branding & UI kit.</p>
+        </div>
+
+        <div class="price-card highlight">
+          <div class="price"><h3>Pro</h3><div class="amount">$4990</div></div>
+          <p class="small">Most popular — complete brand & web package.</p>
+        </div>
+
+        <div class="price-card">
+          <div class="price"><h3>Enterprise</h3><div class="amount">$6990</div></div>
+          <p class="small">Custom solutions — team & growth focused.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:20px">
+        <div class="small">Contact</div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn" style="flex:1">Email</button>
+          <button class="btn" style="flex:1">Call</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded",()=>{
+      document.querySelectorAll(".fade-up").forEach((el,i)=>{
+        setTimeout(()=>el.classList.add("in"),200*i);
+      });
+      document.getElementById("menuBtn").addEventListener("click",()=>{
+        alert("Navigation menu — coming soon!");
+      });
+    });
+  </script>
+</body>
+</html>
